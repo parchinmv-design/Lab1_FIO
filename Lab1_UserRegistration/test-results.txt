@@ -1,0 +1,72 @@
+﻿2026-05-08 02:35:27 | login=new_user1 | password=***3102F514F96B | confirmation=***3102F514F96B | Успешная регистрация
+PASS | Успешная регистрация со строковым логином | expected=True actual=True | 
+2026-05-08 02:35:27 | login=+7-913-555-4433 | password=***0F33F42639FA | confirmation=***0F33F42639FA | Успешная регистрация
+PASS | Успешная регистрация с телефоном | expected=True actual=True | 
+2026-05-08 02:35:27 | login=student@example.com | password=***91AF6E6F4833 | confirmation=***91AF6E6F4833 | Успешная регистрация
+PASS | Успешная регистрация с email | expected=True actual=True | 
+2026-05-08 02:35:27 | login= | password=***3102F514F96B | confirmation=***3102F514F96B | Логин не должен быть пустым.
+System.ArgumentException: Логин не должен быть пустым.
+   at RegistrationValidator.ValidateLogin(String login) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 102
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 83
+PASS | Пустой логин | expected=False actual=False | Логин не должен быть пустым.
+2026-05-08 02:35:27 | login=admin | password=***3102F514F96B | confirmation=***3102F514F96B | Логин уже занят.
+System.ArgumentException: Логин уже занят.
+   at RegistrationValidator.ValidateLogin(String login) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 112
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 83
+PASS | Занятый логин | expected=False actual=False | Логин уже занят.
+2026-05-08 02:35:27 | login=usr | password=***3102F514F96B | confirmation=***3102F514F96B | Строковый логин должен содержать минимум 5 символов.
+System.ArgumentException: Строковый логин должен содержать минимум 5 символов.
+   at RegistrationValidator.ValidateLogin(String login) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 137
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 83
+PASS | Короткий строковый логин | expected=False actual=False | Строковый логин должен содержать минимум 5 символов.
+2026-05-08 02:35:27 | login=user-name | password=***3102F514F96B | confirmation=***3102F514F96B | Строковый логин может содержать только латиницу, цифры и знак подчеркивания.
+System.ArgumentException: Строковый логин может содержать только латиницу, цифры и знак подчеркивания.
+   at RegistrationValidator.ValidateLogin(String login) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 142
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 83
+PASS | Недопустимый символ в логине | expected=False actual=False | Строковый логин может содержать только латиницу, цифры и знак подчеркивания.
+2026-05-08 02:35:27 | login=+7-913-55-4433 | password=***3102F514F96B | confirmation=***3102F514F96B | Телефон должен быть в формате +x-xxx-xxx-xxxx.
+System.ArgumentException: Телефон должен быть в формате +x-xxx-xxx-xxxx.
+   at RegistrationValidator.ValidateLogin(String login) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 119
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 83
+PASS | Неверный телефон | expected=False actual=False | Телефон должен быть в формате +x-xxx-xxx-xxxx.
+2026-05-08 02:35:27 | login=student@example | password=***3102F514F96B | confirmation=***3102F514F96B | Электронная почта должна быть в формате xxx@xxx.xxx.
+System.ArgumentException: Электронная почта должна быть в формате xxx@xxx.xxx.
+   at RegistrationValidator.ValidateLogin(String login) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 129
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 83
+PASS | Неверный email | expected=False actual=False | Электронная почта должна быть в формате xxx@xxx.xxx.
+2026-05-08 02:35:27 | login=new_user2 | password=***3CC119D967CC | confirmation=***3CC119D967CC | Пароль должен содержать минимум 7 символов.
+System.ArgumentException: Пароль должен содержать минимум 7 символов.
+   at RegistrationValidator.ValidatePassword(String password) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 155
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 84
+PASS | Короткий пароль | expected=False actual=False | Пароль должен содержать минимум 7 символов.
+2026-05-08 02:35:27 | login=new_user3 | password=***1D7078119880 | confirmation=***1D7078119880 | Пароль может содержать только кириллицу, цифры и спецсимволы.
+System.ArgumentException: Пароль может содержать только кириллицу, цифры и спецсимволы.
+   at RegistrationValidator.ValidatePassword(String password) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 165
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 84
+PASS | Латиница в пароле | expected=False actual=False | Пароль может содержать только кириллицу, цифры и спецсимволы.
+2026-05-08 02:35:27 | login=new_user4 | password=***5C33570AA75C | confirmation=***5C33570AA75C | Пароль должен содержать минимум одну заглавную кириллическую букву.
+System.ArgumentException: Пароль должен содержать минимум одну заглавную кириллическую букву.
+   at RegistrationValidator.ValidatePassword(String password) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 170
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 84
+PASS | Нет заглавной буквы | expected=False actual=False | Пароль должен содержать минимум одну заглавную кириллическую букву.
+2026-05-08 02:35:27 | login=new_user5 | password=***4B886F447F7B | confirmation=***4B886F447F7B | Пароль должен содержать минимум одну строчную кириллическую букву.
+System.ArgumentException: Пароль должен содержать минимум одну строчную кириллическую букву.
+   at RegistrationValidator.ValidatePassword(String password) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 175
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 84
+PASS | Нет строчной буквы | expected=False actual=False | Пароль должен содержать минимум одну строчную кириллическую букву.
+2026-05-08 02:35:27 | login=new_user6 | password=***031070DAADCC | confirmation=***031070DAADCC | Пароль должен содержать минимум одну цифру.
+System.ArgumentException: Пароль должен содержать минимум одну цифру.
+   at RegistrationValidator.ValidatePassword(String password) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 180
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 84
+PASS | Нет цифры | expected=False actual=False | Пароль должен содержать минимум одну цифру.
+2026-05-08 02:35:27 | login=new_user7 | password=***B02064019C7E | confirmation=***B02064019C7E | Пароль должен содержать минимум один спецсимвол.
+System.ArgumentException: Пароль должен содержать минимум один спецсимвол.
+   at RegistrationValidator.ValidatePassword(String password) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 185
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 84
+PASS | Нет спецсимвола | expected=False actual=False | Пароль должен содержать минимум один спецсимвол.
+2026-05-08 02:35:27 | login=new_user8 | password=***3102F514F96B | confirmation=***B2A9FE83E54F | Пароль и подтверждение пароля должны совпадать.
+System.ArgumentException: Пароль и подтверждение пароля должны совпадать.
+   at RegistrationValidator.ValidateConfirmation(String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 198
+   at RegistrationValidator.Validate(String login, String password, String confirmation) in D:\pc-control-bot\github_upload\Lab1_FIO\Lab1_UserRegistration\Program.cs:line 85
+PASS | Пароли не совпадают | expected=False actual=False | Пароль и подтверждение пароля должны совпадать.
+Итого: 16/16 тестов пройдено.
